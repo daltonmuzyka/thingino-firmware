@@ -38,6 +38,11 @@ on:
         description: 'Debug: Generate dummy image files'
         required: false
         default: false
+      group:
+        type: string
+        description: 'Camera config group (e.g. exp for configs/cameras-exp); empty = configs/cameras'
+        required: false
+        default: ''
       board_list:
         type: string
         description: 'Comma-separated list of boards to build (e.g. board1,board2)'
@@ -351,7 +356,7 @@ jobs:
       - name: Build firmware
         if: ${{ github.event.inputs.debug_enabled != 'true' }}
         run: |
-          BOARD=${{ matrix.thingino-version }} make fast WORKFLOW=1
+          GROUP=${{ github.event.inputs.group }} BOARD=${{ matrix.thingino-version }} make fast WORKFLOW=1
           TIME=$(date -d @${SECONDS} +%M:%S)
           echo "TIME=${TIME}" >> ${GITHUB_ENV}
 
